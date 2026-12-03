@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('tbl_banner')) {
+            return;
+        }
+
         Schema::create('tbl_banner', function (Blueprint $table) {
             $table->integer('id_banner', true);
             $table->string('titulo_banner', 50);

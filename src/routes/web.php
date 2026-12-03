@@ -40,6 +40,10 @@ Route::post('/contato', [ContatoController::class, 'store'])->middleware('thrott
 Route::post('/newsletter', [SiteNewsletterController::class, 'store'])->middleware('throttle:5,1,newsletter')->name('newsletter.store');
 
 
+Route::post('/contato', [ContatoController::class, 'store'])->middleware('throttle:5,1,contato')->name('contato.store');
+Route::post('/newsletter', [SiteNewsletterController::class, 'store'])->middleware('throttle:5,1,newsletter')->name('newsletter.store');
+
+Route::view('/documentacao', 'api.documentacao')->name('api.documentacao');
 /*
 |--------------------------------------------------------------------------
 | LOGIN
@@ -60,6 +64,7 @@ Route::middleware('guest')->group(function () {
         ->name('login.auth');
 
 });
+
 
 
 /*

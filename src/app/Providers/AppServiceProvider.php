@@ -13,6 +13,11 @@ use App\Models\Newsletter;
 use App\Models\Produto;
 use App\Models\Venda;
 use Illuminate\Support\ServiceProvider;
+
+use Illuminate\Cache\RateLimiting\Limit; 
+use Illuminate\Http\Request; 
+use Illuminate\Support\Facades\RateLimiter; 
+use Illuminate\Support\Str;
 //use Illuminate\View\View;
 use Illuminate\Support\Facades\View;
 
@@ -198,5 +203,18 @@ class AppServiceProvider extends ServiceProvider
             $view->with(compact('qtdeMensagensNovas', 'mensagensNovas', 'notificacoes', 'qtdeNotificacoes'));
 
         });
+
+    RateLimiter::for('rec-s', fn (Request $r) => [
+        Limit::perMinute(5)->by('ip:' . $r->ip()),
+        Limit::perHour(5)->by(
+            'email:' . Str::lower((string) $r->input('email'))),
+    ]);
+    RateLimiter::for('rec-v', fn (Request $r) => [
+        Limit::perMinute(10)->by('ip:' . $r->ip()),
+        Limit::perMinute(10)->by(
+            'email:' . Str::lower((string) $r->input('email'))),
+    ]);
+    RateLimiter::for('rec-r', fn (Request $r) =>
+        Limit::perMinute(10)->by($r->ip()));
     }
 }

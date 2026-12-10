@@ -11,6 +11,7 @@ use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthController extends Controller
 {
+    // Autentica o cliente e gera um token de acesso.
     public function login(Request $request): JsonResponse
     {
         $dados = $request->validate([
@@ -49,6 +50,7 @@ class AuthController extends Controller
             ],
         ], 200);
     }
+    // Retorna os dados do cliente autenticado pelo token.
     public function me(Request $request): JsonResponse
     {
         $cliente = $request->user();
@@ -69,11 +71,11 @@ class AuthController extends Controller
             ],
         ]);
     }
+    // Revoga o token usado na requisição atual.
     public function logout(Request $request): JsonResponse
     {
         $cliente = $request->user();
-        $token = $cliente instanceof Cliente
-            ? $cliente->currentAccessToken() : null;
+        $token = $cliente instanceof Cliente ? $cliente->currentAccessToken() : null;
         if (!$token instanceof PersonalAccessToken) {
             return response()->json([
                 'success' => false,

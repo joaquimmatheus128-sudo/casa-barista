@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\StatusController;
 use App\Http\Controllers\Api\V1\ProdutoController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\PerfilController;
+use App\Http\Controllers\Api\V1\RecuperacaoSenhaController; 
 
 
 
@@ -23,7 +24,16 @@ Route::prefix('v1')->group(function (){
         Route::get('/auth/me', [AuthController::class, 'me']);
         Route::get('/auth/logout', [AuthController::class, 'logout']);
         Route::get('/perfil', [PerfilController::class, 'show']);
-        Route::put('/perfil', [PerfilController::class, 'update']);
+        Route::patch('/perfil', [PerfilController::class, 'update']);
     });
+ 
+    Route::post('/auth/esqueci-senha', 
+    [RecuperacaoSenhaController::class, 'solicitar']) ->middleware('throttle:rec-s');
+
+    Route::post('/auth/validar-codigo', 
+    [RecuperacaoSenhaController::class, 'validar']) ->middleware('throttle:rec-v');
+
+    Route::post('/auth/redefinir-senha', 
+    [RecuperacaoSenhaController::class, 'redefinir']) -> middleware('throttle:rec-r'); 
 
 });
